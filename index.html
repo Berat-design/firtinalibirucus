@@ -925,7 +925,7 @@ const arAc=(sayfa=0)=>{
   if(!arastirma.open)arastirma.showModal();
 };
 document.addEventListener('click',e=>{const t=e.target;if(t.closest?.('.arastir'))arAc();else if(t.dataset?.git)arAc(+t.dataset.git);else if(t===arastirma||t.closest?.('#arKapat'))arastirma.close()});
-document.getElementById('veriBilgi').textContent=typeof SUNUCU_ADRESI==='undefined'?'Bu sürümde test cevapları hiçbir yere gönderilmez, yalnızca bu cihazda kalır. Kararlar claude.ai sayfasında ad yazılmadan sayılır.':typeof KAYIT_ACIK==='undefined'||!KAYIT_ACIK?'Şu anda hiçbir cevap kaydedilmiyor. Kararların ve test cevapların yalnızca bu cihazda kalır.':'Uygulama kodu yazılmazsa hiçbir cevap kaydedilmez. Yazılırsa gün, rastgele katılımcı kodu, kararlar, ulaşılan son, test cevapları ve bölüm süreleri kaydedilir. Ad, okul, okul numarası, yaş ya da cihaz bilgisi kaydedilmez.';
+document.getElementById('veriBilgi').textContent=!(typeof KAYIT_ACIK!=='undefined'&&KAYIT_ACIK===true)?'Bu sürümde test cevapları hiçbir yere gönderilmez, yalnızca bu cihazda kalır. Kararlar claude.ai sayfasında ad yazılmadan sayılır.':typeof KAYIT_ACIK==='undefined'||!KAYIT_ACIK?'Şu anda hiçbir cevap kaydedilmiyor. Kararların ve test cevapların yalnızca bu cihazda kalır.':'Uygulama kodu yazılmazsa hiçbir cevap kaydedilmez. Yazılırsa gün, rastgele katılımcı kodu, kararlar, ulaşılan son, test cevapları ve bölüm süreleri kaydedilir. Ad, okul, okul numarası, yaş ya da cihaz bilgisi kaydedilmez.';
 
 let ilkAcilis=true;
 const EKRAN={
